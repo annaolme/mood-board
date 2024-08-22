@@ -24,3 +24,5 @@ Collect and arrange visual inspiration. Drag-and-drop images, colors and text on
 npm install
 npm run dev
 ```
+
+Drag corners to resize items.
