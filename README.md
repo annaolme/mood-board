@@ -10,6 +10,7 @@ Collect and arrange visual inspiration. Drag-and-drop images, colors and text on
 - Saves to localStorage
 - Responsive grid layout
 - Clean minimal aesthetic
+- Keyboard accessible: Tab to an item, Space to pick it up, arrow keys to move, Space to drop
 
 ## Tech Stack
 
@@ -24,5 +25,3 @@ Collect and arrange visual inspiration. Drag-and-drop images, colors and text on
 npm install
 npm run dev
 ```
-
-Drag corners to resize items.

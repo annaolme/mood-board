@@ -12,7 +12,7 @@ export default function SortableItem({ item, onRemove }: { item: BoardItem; onRe
 
     return (
         <div ref={setNodeRef} style={style} {...attributes} {...listeners}
-            className={`relative group rounded-xl overflow-hidden cursor-grab active:cursor-grabbing ${sizeClass}`}>
+            className={`relative group rounded-xl overflow-hidden cursor-grab active:cursor-grabbing focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900 ${sizeClass}`}>
             {item.type === 'image' && (
                 <img src={item.content} alt={item.label || ''} className="w-full h-full object-cover" />
             )}
@@ -32,7 +32,9 @@ export default function SortableItem({ item, onRemove }: { item: BoardItem; onRe
                 </div>
             )}
             <button onClick={(e) => { e.stopPropagation(); onRemove(item.id); }}
-                className="absolute top-2 right-2 bg-black/50 text-white w-6 h-6 rounded-full text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+                onPointerDown={(e) => e.stopPropagation()}
+                aria-label="Remove item"
+                className="absolute top-2 right-2 bg-black/50 text-white w-6 h-6 rounded-full text-xs opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity">
                 ×
             </button>
         </div>

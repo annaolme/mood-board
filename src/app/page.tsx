@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
-import { DndContext, closestCenter, DragEndEvent } from '@dnd-kit/core'
-import { SortableContext, rectSortingStrategy, arrayMove } from '@dnd-kit/sortable'
+import { DndContext, closestCenter, DragEndEvent, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core'
+import { SortableContext, rectSortingStrategy, arrayMove, sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import SortableItem from '@/components/SortableItem'
 import AddItemModal from '@/components/AddItemModal'
 
@@ -23,6 +23,10 @@ export default function MoodBoard() {
     })
     const [showModal, setShowModal] = useState(false)
     const [boardName, setBoardName] = useState('My Mood Board')
+    const sensors = useSensors(
+        useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+        useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
+    )
 
     useEffect(() => { localStorage.setItem('moodboard', JSON.stringify(items)) }, [items])
 
@@ -52,6 +56,7 @@ export default function MoodBoard() {
                 <input
                     value={boardName}
                     onChange={e => setBoardName(e.target.value)}
+                    aria-label="Board name"
                     className="text-xl font-bold bg-transparent border-none outline-none"
                 />
                 <div className="flex gap-3">
@@ -70,7 +75,7 @@ export default function MoodBoard() {
                         <p className="text-sm mt-2">Add images, colors and text to get started</p>
                     </div>
                 ) : (
-                    <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+                    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
                         <SortableContext items={items.map(i => i.id)} strategy={rectSortingStrategy}>
                             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 auto-rows-[200px]">
                                 {items.map(item => (
